@@ -1,0 +1,20 @@
+[Unit]
+Description=CopyTrail Auto-Claim - Redeems resolved market winnings
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/polytrail
+EnvironmentFile=/opt/polytrail/.env
+ExecStart=/usr/bin/python3 -u /opt/polytrail/scripts/copytrail_claim.py
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=copytrail-claim
+
+[Install]
+WantedBy=multi-user.target

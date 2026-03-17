@@ -1,0 +1,32 @@
+{
+  "wallets": [
+    {
+      "address": "0x0000000000000000000000000000000000000001",
+      "name": "Trader1",
+      "enabled": true,
+      "bet_amount": 5,
+      "copy_sells": true
+    }
+  ],
+  "settings": {
+    "poll_interval": 5,
+    "dry_run": true,
+    "starting_balance": 100
+  },
+  "filters": {
+    "max_price": 0.95,
+    "excluded_markets": []
+  },
+  "price_multipliers": {
+    "0-10": 1.0,
+    "10-20": 1.0,
+    "20-30": 1.0,
+    "30-40": 1.0,
+    "40-50": 1.0,
+    "50-60": 1.0,
+    "60-70": 1.0,
+    "70-80": 1.0,
+    "80-90": 1.0,
+    "90-100": 1.0
+  }
+}

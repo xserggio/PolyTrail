@@ -1,0 +1,20 @@
+[Unit]
+Description=CopyTrail Bot - Polymarket Copy Trading
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/polytrail
+EnvironmentFile=/opt/polytrail/.env
+ExecStart=/usr/bin/python3 -u /opt/polytrail/src/copytrail.py
+Restart=always
+RestartSec=10
+
+# Logging via journald (use: journalctl -u copytrail -f)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=copytrail
+
+[Install]
+WantedBy=multi-user.target

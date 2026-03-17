@@ -1,0 +1,20 @@
+[Unit]
+Description=CopyTrail GUI - Dashboard and Manual Trading
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/polytrail
+EnvironmentFile=/opt/polytrail/.env
+ExecStart=/usr/bin/python3 -u /opt/polytrail/app_copytrail.py
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=copytrail-gui
+
+[Install]
+WantedBy=multi-user.target
